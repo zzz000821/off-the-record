@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFF THE RECORD — Across RCA</title>
+<link rel="stylesheet" href="./style.css">
+<header class="top">
+  <a class="brand" href="#home">OFF THE <em>RECORD</em></a>
+  <nav aria-label="Main navigation">
+    <a href="#write">Share Your Thoughts</a>
+    <a href="#explore">Explore Confessions</a>
+  </nav>
+</header>
+<main>
+  <section id="home" class="page hero">
+    <div class="hero-copy">
+      <p class="kicker">Across RCA · Participatory installation</p>
+      <h1>What if things<br> were <em>different?</em></h1>
+      <p>Missed the workshop? You can still leave a thought in words, handwriting or voice. Explore the anonymous postcards left on the collective wall.</p>
+
+    </div>
+    <div class="actions"><a href="#write">Share Your Thoughts</a><a href="#explore">Explore Confessions</a></div>
+    <figure class="hero-art">
+      <div class="hero-installation"><div class="artwork-crop"><img src="./assets/installation.png" alt="OFF THE RECORD installation with two spray-painted eyes and a translucent cow painted on a gold-brown panel"></div><div id="hero-cards" aria-hidden="true"></div></div>
+      <figcaption>OFF THE RECORD · The workshop installation</figcaption>
+    </figure>
+  </section>
+  <section id="write" class="page wrap" hidden>
+    <p class="kicker">Leave a thought</p>
+    <h1>Share Your<br> <em>Thoughts.</em></h1>
+    <p class="lede">Pick a question. Type, write by hand or record your voice. Use any language and leave out details you want to keep private.</p>
+    <div class="compose">
+      <aside aria-label="Questions">
+        <label for="theme" class="kicker">Choose a theme</label>
+        <select id="theme"></select>
+        <div id="prompts"></div>
+      </aside>
+      <form id="composer" class="paper">
+        <p class="kicker">Your anonymous postcard</p>
+
+        <div class="chips" aria-label="Ways to respond">
+          <button type="button" data-mode="text">Type</button>
+          <button type="button" data-mode="draw">Handwrite / draw</button>
+          <button type="button" data-mode="voice">Voice</button>
+        </div>
+        <div id="compose-face" class="postcard-face">
+          <h2 id="question" class="face-question"></h2>
+          <div id="panel-text" class="face-response"><textarea id="writing" aria-label="Your response" placeholder="I think I would…" maxlength="2000" dir="auto"></textarea></div>
+          <div id="panel-draw" class="face-response" hidden><canvas id="drawing" width="960" height="270" aria-label="Write or draw with a mouse, finger or stylus"></canvas><p id="draw-guide" class="response-guide"></p></div>
+          <p id="voice-face" class="face-response response-guide" hidden></p>
+        </div>
+        <div id="drawing-tools" class="chips" hidden><button type="button" data-ink="#24211e">Black ink</button><button type="button" data-ink="#b4212e">Red ink</button><button type="button" data-ink="#294ab1">Blue ink</button><button id="undo" type="button">Undo stroke</button></div>
+        <div id="panel-voice" hidden>
+          <p>Record up to 30 seconds or choose an audio file up to 900 KB. Your voice may be recognisable.</p>
+          <div class="chips"><button id="record" type="button">Start recording</button><button id="remove-audio" type="button" hidden>Remove audio</button></div>
+          <label class="audio-file">Choose audio file <input id="voice-file" type="file" accept="audio/*"></label>
+          <audio id="audio-preview" controls hidden></audio>
+        </div>
+        <label class="consent"><input id="consent" type="checkbox"> <span>I agree to display this response anonymously on the wall.</span></label>
+        <p class="hint">Only responses you agree to share are uploaded and visible to others. Private responses stay in your browser.</p>
+        <button class="solid" id="submit">Save private response</button>
+        <p id="status" role="status"></p>
+        <a id="posted-link" hidden>Open your postcard and view replies</a>
+      </form>
+    </div>
+  </section>
+  <section id="explore" class="page wall-page" hidden>
+    <div class="wall-header">
+      <div><p class="kicker">The collective wall</p><h1>Explore <em>Confessions.</em></h1></div>
+      <p>Open a postcard to read, view or listen. Shuffle to see a different arrangement.</p>
+    </div>
+    <div class="wall-tools">
+      <div class="chips" id="filters" aria-label="Filter postcards"></div>
+      <div class="chips"><button id="shuffle" type="button">Shuffle postcards</button></div>
+    </div>
+    <div class="field" id="field">
+      <div class="world" ><div class="artwork-crop"><img id="wall-art" alt="Original photograph of the OFF THE RECORD installation" draggable="false"></div><div id="cards"></div></div>
+    </div>
+    <p id="wall-status" class="hint" role="status"></p>
+    <p class="hint wall-note">Anonymous contributions shared with permission.</p>
+  </section>
+</main>
+<footer><span>OFF THE RECORD</span><span>Across RCA · Student project</span></footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <form method="dialog"><button aria-label="Close postcard" class="dismiss">×</button></form>
+  <p id="detail-label" class="kicker"></p>
+  <div id="detail-face" class="postcard-face">
+    <h2 id="detail-title" class="face-question"></h2>
+    <div id="detail-body" class="face-response"></div>
+  </div>
+  <section class="postcard-replies" aria-labelledby="replies-title">
+    <h3 id="replies-title">Replies</h3>
+    <button id="copy-card" class="solid" type="button">Copy postcard link</button>
+    <button id="refresh-replies" class="solid" type="button">Refresh replies</button>
+    <p id="no-replies">No replies yet.</p>
+    <ol id="reply-list" aria-label="Anonymous replies"></ol>
+    <form id="reply-form">
+      <label for="reply-text">Reply to this postcard</label>
+      <textarea id="reply-text" rows="2" maxlength="1000" required placeholder="Write an anonymous reply…" dir="auto"></textarea>
+      <button class="solid" type="submit">Post reply</button>
+      <p class="hint">Replies are visible to everyone who opens this postcard.</p>
+      <p id="reply-status" role="status"></p>
+    </form>
+  </section>
+</dialog>
+<script src="./app.js"></script>
+</html>
